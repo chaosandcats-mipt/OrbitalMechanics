@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding-bottom: 5em;
+
+    counter-reset: fig-counter;
+}
+h1, h2 {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    margin-top: 0;
+    padding: .5em .75em;
+
+    color: yellow;
+    background: black;
+
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+b {
+    color: orange;
+    position: relative;
+}
+
+a {
+color: orange;
+}
+
+a:hover {
+color: yellow;
+}
+
+p {
+max-width: 600px;
+margin: 0 auto; /* горизонтальное выравнивание по центру */
+}
+
+p {
+text-align: justify;
+text-indent: 1em;
+padding: 0 2em;
+}
+p.noindent{
+text-indent: 0;
+}
+
+hr {
+max-width: 450px;
+margin: 2em auto;
+}
+
+.equation {
+margin-top: 1em;
+margin-bottom: 1em;
+
+text-align: center;
+}
+
+/* рисунки */
+.fig-container {
+    margin: 1em auto; /* центрирование контейнера на странице */
+    text-align: center; /* центрирование подписи внутри контейнера*/
+    width: min-content; /* задание ширины контейнера вплотную к размерам рисунка */
+
+    position: relative; /* маркер для абсолютного позиционирования элементов внутри внутри контейнера */
+}
+
+.fig-container div.caption {
+    margin-top: 0.5em;
+    font-size: .75rem;
+}
+
+.fig-container div.caption::before {
+    counter-increment: fig-counter;
+    content: "Рис. " counter(fig-counter) ":";
+    margin-right: .5em;
+}
+
+/* легенда */
+.legend {
+    position: absolute; /* режим позиционирования относительно контейнера (ближайшего элемента сверху с position: relative) */
+    top: 10px; /* отступ сверху */
+    right: 10px; /* отступ справа */
+
+    text-align: left;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.75rem;
+    padding: 0.5em;
+
+    color: white;
+    background: black;
+    border: 1px solid white;
+}
+
+.legend > div + div {
+    margin-top: .5em; /* зазор между строками легенды */
+}
+
+.swatch {
+    display: inline-block; /* расположения блока в потоке текста */
+    vertical-align: bottom; /* выравнивание относительно нижней границы букв в строке */
+    margin-right: 0.5em; /* отступ перед текстом */
+
+    width: 1em; /* размер квадратика равный размеру букв в тексте */
+    height: 1em;
+
+    border: 1px solid white;
+}
+
+.swatch.sun {
+    background: #ff0;
+}
+.swatch.corona {
+    background: #ff8000;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">  <!-- основной язык страницы -->
+  <head>
+    <meta charset="UTF-8">
+
+    <!-- параметры вкладки браузера -->
+    <link rel="icon" type="image/svg+xml" href="https://eltaurus-lt.github.io/CnC/Problems/S06/favicon.svg">
+    <title>Орбитальная механика</title>
+
+    <!-- параметры превью -->
+    <meta property="og:title" content="Задание III" />
+    <meta property="og:description" content="Web страница с интерактивными иллюстрациями" />
+    <meta property="og:image" content="https://eltaurus-lt.github.io/CnC/Problems/S06/L10.png" />
+    <meta property="og:type" content="website" />
+
+    <!-- автор -->
+    <meta name="author" content="Eltaurus"> <!-- имя -->
+    <link rel="author" href="https://eltaurus-lt.github.io/about/me.html"> <!-- страница автора -->
+    <!-- данные для поисковиков (SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Хаос и котики",
+      "description": "Пример оформления третьего задания из курса",
+
+      "author": {
+        "@type": "Person",
+        "name": "Eltaurus",
+        "url": "https://eltaurus-lt.github.io/about/me.html"
+      },
+
+      "dateModified": "2026-11-21"
+    }
+    </script>
+
+
+    <!-- ссылки на JS скрипты -->
+    <!-- <script defer src="...."></script> -->
+    <!-- ссылки на CSS -->
+    <link rel="stylesheet" href="main.css">
+
+    <!-- MathJax -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>MathJax = {tex: {inlineMath: [['\\(', '\\)'], ['$', '$']]}};</script>
+
+    <style>
+      iframe {
+        width: 400px;
+        margin: 0 auto;
+        display: block;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>Орбитальная механика</h1>
+
+    <iframe src="From15.html" onload="window.addEventListener('message', e=>{if(e.source===this.contentWindow && e.data && e.data.type==='embed-height'){this.style.height=e.data.height+'px';}});"></iframe>
+
+    <h2>Система</h2>
+
+    <p>
+      В основе рассматриваемого случая ограниченной задачи трёх тел лежит система, состоящая из центрального массивного тела (Солнца), возмущающего тела (планеты) на круговой орбите, а также третьего тела (пробной частицы) с массой пренебрежимо малой в сравнении с двумя основными телами.
+    </p>
+
+    <div class="fig-container">
+        <div class="legend">
+            <div><div class="swatch sun"></div>Солнце</div>
+            <div><div class="swatch corona"></div>Корона</div>
+        </div>
+        <img width=300px src="Images/img1.png">
+        <div class="caption">Схематичное изображение системы трёх тел</div>
+    </div>
+
+    <hr>
+
+    <h2 class="special">Уравнения</h2>
+
+    <p>
+        Движение в <b>центральном поле</b> $F=-\frac{1}{r}$ описывается кривыми второго порядка. В финитном случае общим решением является эллипс, а положение тела на орбите описывается <i></i>эксцентричной аномалией</i> $E$, связанной со <i>средней аномалией</i> $M$ (равномерно изменяющимся во времени параметром) <a href="https://ru.wikipedia.org/wiki/Уравнение_Кеплера" target="_blank">уравнением Кеплера</a>:
+    </p>
+
+    <div class="equation">
+      \(
+        E - e \sin\left(E\right) = M.
+      \)
+    </div>
+
+    <p class="noindent">
+      Здесь $e$ — эксцентриситет эллиптической орбиты.
+    </p>
+
+    <hr>
+
+    <h2 class="bold special">Задача</h2>
+
+    <p>
+      Одним из частных случаев задачи трёх тел является её вариант, когда масса одного из трёх тел пренебрежимо мала в сравнении с массами двух других. Такая задача получила название «ограниченная задача трёх тел». Этот частный случай задачи трёх тел является типичным в практических астрономических расчётах
+    </p>
+
+    <div class="fig-container">
+        <img width="300px" src="https://eltaurus-lt.github.io/CnC/Problems/S06/L11.gif">
+        <div class="caption">Сравнение возмущённой и невозмущённой траекторий в <a href="https://ru.wikipedia.org/wiki/Задача_трёх_тел#Ограниченная_задача_трёх_тел" target="blank_">ограниченной круговой задаче трёх тел</a></div>
+    </div>
+    <p class="noindent">
+      В приближённом расчёте влияние массы малого тела на два других можно принять равной нулю, таким образом задача сводится к расчёту притяжения малого тела двумя большими и взаимного притяжения этих больших тел.
+    </p>
+
+
+    <script>
+    // Скрипты
+
+
+
+
+
+    </script>
+  </body>
+</html>

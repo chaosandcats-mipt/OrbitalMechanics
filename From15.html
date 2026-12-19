@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+
+    <script defer src="https://eltaurus-lt.github.io/SquirrelsAndSpace/pLTlib/pLTlib.js"></script>
+    <link rel="stylesheet" href="https://eltaurus-lt.github.io/SquirrelsAndSpace/pLTlib/pLTlib.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    
+    <style>
+      /* стили для plt графиков */
+      .Plot {
+        margin-bottom: 2em;
+        background-color: black;
+
+        --Color: gray;
+      }
+
+      /* .Arrowhead {
+        --Color: white;
+      } */
+
+      .label {
+        background: white;
+        text-align: center;
+        padding: 0.2em 0.5em;
+        border-radius: 5px;
+
+        width: 5em;
+        cursor: pointer;
+      }
+
+      #Sun {
+        fill: yellow;
+        stroke: orangered;
+        stroke-width: 5;
+      }
+
+      #Planet {
+        r: .2;
+
+        fill: white;
+        offset-path: circle(3px at 0 0);
+        animation: orbiting 5s linear infinite;
+      }
+      @keyframes orbiting {
+        to {
+          offset-distance: 100%;
+        }
+      }
+
+      .orbit {
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+        transition: stroke-width 0.3s ease-in-out,
+                    stroke-dasharray 0.3s ease-in-out ;
+
+        /* stroke-dasharray: .3 .7; */
+      }
+
+      circle.orbit {
+        stroke-width: 1;
+      }
+
+      div.Layer {
+        pointer-events: none;
+      }
+      div.Layer > * {
+        pointer-events: all;
+      }
+      #plot1 {
+        cursor: pointer;
+      }
+      .Plot:has(.label:hover) #plot1,
+      #plot1:hover {
+        stroke-width: 5;
+        /* stroke-dasharray: 1 0; */
+      }
+
+      /* элементы управления */
+      #controls {
+        margin: 0 1em;
+      }
+
+      #controls .slider-container {
+        margin: 1em auto;
+        max-width: 90%;
+      }
+
+      #controls span {
+        display: inline-block;
+        width: 2em;
+        text-align: right;
+        translate: 0 -.35em;
+      }
+
+      #controls input[type="range"] {
+        width: calc(100% - 4em);
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="Plot" PlotRange="7.5" AspectRatio=1>
+      <svg class="Layer" id="plotCanvas">
+        <circle id=Sun r=1 />
+      </svg>
+      <div class="Layer" Axes Arrowheads Ticks="2" AxisLabelX="$$X$$" AxisLabelY="$$Y$$"></div>
+      <svg class="Layer">
+        <path id="plot1" class="orbit" />
+        <circle r=3 class="orbit" />
+        <circle id=Planet />
+      </svg>
+      <div class="Layer">
+        <div class="label" id=elabel style="left: 5%; bottom: 4%"></div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <div class="slider-container">
+        <span>\(e\)</span>
+        <input pltvar="e" type="range" min=0 max=0.75 step="any" value=0.5>
+      </div>
+      <div class="slider-container">
+        <span>\(\omega_0\)</span>
+        <input pltvar="ω0" type="range" min=0 max=6.283193 step="any" value=1>
+      </div>
+    </div>
+
+    <script>  
+      // стрелочные функции:
+      
+      // f[x_] := ...;
+      // function f(x) {
+      //   ...
+      // }
+
+      // Function[{x}, ...]
+      // f = function (x) { 
+      //   ....
+      // }
+
+      // #*#&
+      // f = x => x*x
+
+      const a = 5;
+      const π = Math.PI, Cos = Math.cos, Sin = Math.sin;
+
+      document.addEventListener("DOMContentLoaded", () => {    
+
+        const pts = plt.Subdivide( [0, 2*π], 200);
+
+        plt.dynamic.push(({e, ω0}) => {
+          // динамические plt скрипты
+
+          elabel.innerText = `e = ${e.toFixed(2)}`;
+
+          const p = a * (1 - e*e);
+          plot1.ParametricSplinePlot(
+            φ => {
+              const r = p / (1 - e * Cos(φ));
+              return [ r * Cos(φ + ω0), r * Sin(φ + ω0) ];
+            }, pts
+          );
+
+        });
+        plt.update();
+      });
+    </script>
+
+  </body>
+</html>
